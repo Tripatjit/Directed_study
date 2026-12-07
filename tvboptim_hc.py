@@ -863,7 +863,7 @@ ax4.set_title('EIB Convergence')
 
 plt.tight_layout()
 plt.show()
-
+'''
 # Prepare simulation
 t1_opt = 5 * 60_000
 dt_opt = 4.0
@@ -996,36 +996,36 @@ ax6.set_title(f'Post-Opt FC\nCorr: {fc_corr_opt:.3f}')
 plt.colorbar(im6, ax=ax6, fraction=0.046)
 plt.savefig("tvb_optim_fc.png", dpi=300, bbox_inches="tight")
 plt.show()
-
+'''
 params = [
-    ("G", float(jnp.mean(optimized_state.coupling.coupling.wLRE))),
-    ("J_i", float(jnp.mean(optimized_state.dynamics.J_i))),
-    ("wLRE_mean", float(jnp.mean(optimized_state.coupling.coupling.wLRE))),
-    ("wFFI_mean", float(jnp.mean(optimized_state.coupling.coupling.wFFI))),
-    ("S_e_final_mean", float(jnp.mean(optimized_state.initial_state.dynamics[0]))),
-    ("S_i_final_mean", float(jnp.mean(optimized_state.initial_state.dynamics[1]))),
-    ("a_e", float(optimized_state.dynamics.a_e)),
-    ("b_e", float(optimized_state.dynamics.b_e)),
-    ("d_e", float(optimized_state.dynamics.d_e)),
-    ("gamma_e", float(optimized_state.dynamics.gamma_e)),
-    ("tau_e", float(optimized_state.dynamics.tau_e)),
-    ("w_p", float(optimized_state.dynamics.w_p)),
-    ("W_e", float(optimized_state.dynamics.W_e)),
-    ("a_i", float(optimized_state.dynamics.a_i)),
-    ("b_i", float(optimized_state.dynamics.b_i)),
-    ("d_i", float(optimized_state.dynamics.d_i)),
-    ("gamma_i", float(optimized_state.dynamics.gamma_i)),
-    ("tau_i", float(optimized_state.dynamics.tau_i)),
-    ("W_i", float(optimized_state.dynamics.W_i)),
-    ("J_N", float(optimized_state.dynamics.J_N)),
-    ("I_o", float(optimized_state.dynamics.I_o)),
-    ("I_ext", float(optimized_state.dynamics.I_ext)),
-    ("lamda", float(optimized_state.dynamics.lamda)),
+    ("G", float(jnp.mean(state_ei.coupling.coupling.wLRE))),
+    ("J_i", float(jnp.mean(state_ei.dynamics.J_i))),
+    ("wLRE_mean", float(jnp.mean(state_ei.coupling.coupling.wLRE))),
+    ("wFFI_mean", float(jnp.mean(state_ei.coupling.coupling.wFFI))),
+    ("S_e_final_mean", float(jnp.mean(state_ei.initial_state.dynamics[0]))),
+    ("S_i_final_mean", float(jnp.mean(state_ei.initial_state.dynamics[1]))),
+    ("a_e", float(state_ei.dynamics.a_e)),
+    ("b_e", float(state_ei.dynamics.b_e)),
+    ("d_e", float(state_ei.dynamics.d_e)),
+    ("gamma_e", float(state_ei.dynamics.gamma_e)),
+    ("tau_e", float(state_ei.dynamics.tau_e)),
+    ("w_p", float(state_ei.dynamics.w_p)),
+    ("W_e", float(state_ei.dynamics.W_e)),
+    ("a_i", float(state_ei.dynamics.a_i)),
+    ("b_i", float(state_ei.dynamics.b_i)),
+    ("d_i", float(state_ei.dynamics.d_i)),
+    ("gamma_i", float(state_ei.dynamics.gamma_i)),
+    ("tau_i", float(state_ei.dynamics.tau_i)),
+    ("W_i", float(state_ei.dynamics.W_i)),
+    ("J_N", float(state_ei.dynamics.J_N)),
+    ("I_o", float(state_ei.dynamics.I_o)),
+    ("I_ext", float(state_ei.dynamics.I_ext)),
+    ("lamda", float(state_ei.dynamics.lamda)),
     ("fc_corr_final", float(fc_correlations[-1])),
     ("fc_rmse_final", float(fc_rmse_values[-1])),
 ]
 
 np.savetxt("sweep_parameters.txt", params, fmt="%s", delimiter=" = ")
-jnp.save("wLRE.npy",optimized_state.coupling.coupling.wLRE)
-jnp.save("wFFI.npy",optimized_state.coupling.coupling.wFFI)
-jnp.save("J_i.npy", optimized_state.dynamics.J_i)
+jnp.save("wLRE.npy",state_ei.coupling.coupling.wLRE)
+jnp.save("wFFI.npy",state_ei.coupling.coupling.wFFI)
+jnp.save("J_i.npy", state_ei.dynamics.J_i)
