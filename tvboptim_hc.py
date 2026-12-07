@@ -500,10 +500,10 @@ def EI_update_rule(wLRE, wFFI, fc_pred, fc_target, eta_eib=0.02):
 print("EIB update function defined")
 
 # Combined FIC+EIB tuning parameters
-eta_fic = 0.1  # FIC learning rate
-eta_eib = 0.005  # EIB learning rate (smaller than FIC)
+eta_fic = 0.15  # FIC learning rate
+eta_eib = 0.008  # EIB learning rate (smaller than FIC)
 window_size = 150  # Number of BOLD TRs for FC calculation
-n_eib_steps = 1500  # Total number of iterations
+n_eib_steps = 1700  # Total number of iterations
 snapshot_interval = 50  # Collect snapshots every N iterations
 
 @cache("eib_tuning", redo=False)
@@ -870,38 +870,6 @@ dt_opt = 4.0
 solver_opt = BoundedSolver(Heun(), low=0.0, high=1.0)
 model_opt, state_opt = prepare(network, solver_opt, t1=t1_opt, dt=dt_opt)
 
-bold_monitor_opt = Bold(
-    period=bold_TR,
-    downsample_period=4.0,
-    voi=0,
-    history=result_init.data[:, 0:1, :]
-)
-
-state_opt.dynamics.J_i = state_ei.dynamics.J_i
-state_opt.coupling.coupling.wLRE = state_ei.coupling.coupling.wLRE
-state_opt.coupling.coupling.wFFI = state_ei.coupling.coupling.wFFI
-state_opt.initial_state.dynamics = state_ei.initial_state.dynamics
-
-def loss(state):
-    ts = model_opt(state)
-    bold = bold_monitor_opt(ts)
-
-    fc_pred = compute_fc(bold, skip_t=30)
-    fc_loss = rmse(fc_pred, fc_target)
-
-    mean_activity = jnp.mean(ts.data[-500:, 0, :], axis=0)
-    activity_loss = jnp.mean((mean_activity - target_fic) ** 2)
-
-    return fc_loss + activity_loss
-
-
-initial_loss = loss(state_opt)
-print(f"Loss at EIB starting point: {initial_loss:.4f}")
-
-state_opt.dynamics.J_i = Parameter(state_opt.dynamics.J_i)
-state_opt.coupling.coupling.wLRE = BoundedParameter(state_opt.coupling.coupling.wLRE, low=0.0, high=jnp.inf)
-state_opt.coupling.coupling.wFFI = BoundedParameter(state_opt.coupling.coupling.wFFI, low=0.0, high=jnp.inf)
-
 # Create BOLD monitor
 bold_monitor_opt = Bold(
     period=bold_TR,
@@ -942,19 +910,24 @@ state_opt.coupling.coupling.wLRE = BoundedParameter(jnp.ones((n_nodes, n_nodes))
 state_opt.coupling.coupling.wFFI = BoundedParameter(jnp.ones((n_nodes, n_nodes)), low=0.0, high=jnp.inf)
 
 
-@cache("gradient_optimization_from_eib", redo=True)   
+@cache("gradient_optimization", redo=False)
 def run_gradient_optimization():
+    """Run gradient-based optimization with caching."""
+
+    # Create optimizer with AdaBelief algorithm
     optimizer = OptaxOptimizer(
         loss,
-        optax.adam(learning_rate=0.033),   
+        optax.nadam(learning_rate=0.08),
         callback=MultiCallback([DefaultPrintCallback(), SavingLossCallback()])
     )
+
+    # Run optimization for 50 steps
     opt_state, opt_fitting_data = optimizer.run(state_opt, max_steps=66)
+
     return opt_state, opt_fitting_data
 
 # Run optimization (cached)
 optimized_state, fitting_data = run_gradient_optimization()
-
 # Evaluate optimized FC
 print("Evaluating optimized functional connectivity...")
 fc_opt = eval_fc(

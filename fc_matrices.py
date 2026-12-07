@@ -28,8 +28,11 @@ plt.title("Functional Connectivity - ENIGMA")
 plt.savefig("FC_Enigma.png", dpi=300, bbox_inches="tight")
 plt.show()
 
+sc_enigma = plotting.plot_matrix(sc_ctx, labels= sc_ctx_labels, reorder = False)
+plt.show()
+
 #get empirical matrix
-fc_emp = pl.read_csv(r"C:\Users\tripa\OneDrive - Simon Fraser University (1sfu)\Desktop\bpk498\ds006623_relmat_only\derivatives\xcp_d_with_GSR_bandpass_output\sub-02\func\sub-02_task-rest_run-1_space-MNI152NLin2009cAsym_seg-4S156Parcels_stat-pearsoncorrelation_relmat.tsv", separator="\t")
+fc_emp = pl.read_csv(r"ds006623_relmat_only\derivatives\sub-02\func\sub-02_task-rest_run-1_space-MNI152NLin2009cAsym_seg-4S156Parcels_stat-pearsoncorrelation_relmat.tsv", separator="\t")
 emp_mat = (fc_emp.drop("Node").with_columns(pl.all().cast(pl.Float64, strict=False)).to_numpy()[:100, :100])
 
 #plot empirical matrix
@@ -42,7 +45,7 @@ pattern = re.compile(
     r"sub-(?:0[1-9]|[12][0-9]|30)_task-rest_run-[12]_.*seg-4S156Parcels_stat-pearsoncorrelation_relmat\.tsv$"
 )
 
-root = r"C:\Users\tripa\OneDrive - Simon Fraser University (1sfu)\Desktop\bpk498\ds006623_relmat_only\derivatives"
+root = r"ds006623_relmat_only\derivatives"
 arr_3d = np.empty((0, 100, 100))
 
 for folder, _, files in os.walk(root):
@@ -64,7 +67,7 @@ plt.show()
 region_labels = list(sc_ctx_labels)
 np.save("region_labels.npy", np.asarray(region_labels))
 sc_enigma_mat = jnp.asarray(sc_ctx)
-jnp.save("sc_enigma.npy", np.tanh(sc_ctx))
+jnp.save("sc_enigma.npy", sc_ctx)
 fc_enigma_mat = jnp.asarray(fc_ctx)
 jnp.save("fc_enigma.npy", fc_enigma_mat)
 fc_prop_mat = jnp.asarray(avg_fc)
