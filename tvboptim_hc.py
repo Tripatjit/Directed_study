@@ -358,7 +358,7 @@ def run_fic_tuning():
     mean_S_e_history = []
 
     # Random key for noise updates
-    key = jax.random.key(42)
+    key = jax.random.key(128)
 
     print("Starting FIC tuning...")
 
@@ -522,7 +522,7 @@ def run_eib_tuning():
     fc_rmse_values = []
 
     # Random key for noise
-    key = jax.random.key(43)
+    key = jax.random.key(128)
 
     # Store initial state for comparison
     raw_result_pre_eib = model_short(state_ei)
