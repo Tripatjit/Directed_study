@@ -500,10 +500,10 @@ def EI_update_rule(wLRE, wFFI, fc_pred, fc_target, eta_eib=0.02):
 print("EIB update function defined")
 
 # Combined FIC+EIB tuning parameters
-eta_fic = 0.15  # FIC learning rate
+eta_fic = 0.13  # FIC learning rate
 eta_eib = 0.008  # EIB learning rate (smaller than FIC)
 window_size = 150  # Number of BOLD TRs for FC calculation
-n_eib_steps = 1700  # Total number of iterations
+n_eib_steps = 2100  # Total number of iterations
 snapshot_interval = 50  # Collect snapshots every N iterations
 
 @cache("eib_tuning", redo=False)
@@ -917,12 +917,12 @@ def run_gradient_optimization():
     # Create optimizer with AdaBelief algorithm
     optimizer = OptaxOptimizer(
         loss,
-        optax.nadam(learning_rate=0.08),
+        optax.adamaxw(learning_rate=0.033),
         callback=MultiCallback([DefaultPrintCallback(), SavingLossCallback()])
     )
 
     # Run optimization for 50 steps
-    opt_state, opt_fitting_data = optimizer.run(state_opt, max_steps=66)
+    opt_state, opt_fitting_data = optimizer.run(state_opt, max_steps=82)
 
     return opt_state, opt_fitting_data
 
@@ -997,6 +997,7 @@ plt.colorbar(im6, ax=ax6, fraction=0.046)
 plt.savefig("tvb_optim_fc.png", dpi=300, bbox_inches="tight")
 plt.show()
 '''
+
 params = [
     ("G", float(jnp.mean(state_ei.coupling.coupling.wLRE))),
     ("J_i", float(jnp.mean(state_ei.dynamics.J_i))),
