@@ -242,11 +242,12 @@ def fc_for_scale(scale, seed=0):
     bold = bold_monitor(result)
     return compute_fc(bold, skip_t=30)
 
-scales = np.arange(0, 1.6, 0.1)
+scales = np.arange(0.2, 1.5, 0.1)
 corr_hc, corr_prop, ks_hc, ks_prop = [], [], [], []
 
 fc_hc_vals   = np.asarray(fc_hc)[iu]
 fc_prop_vals = np.asarray(fc_prop)[iu]
+
 
 for s in scales:
     fc_sim = fc_for_scale(s)
