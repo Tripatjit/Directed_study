@@ -503,13 +503,13 @@ def EI_update_rule(wLRE, wFFI, fc_pred, fc_target, eta_eib=0.02):
 print("EIB update function defined")
 
 # Combined FIC+EIB tuning parameters
-eta_fic = 0.123  # FIC learning rate
-eta_eib = 0.0111  # EIB learning rate (smaller than FIC)
+eta_fic = 0.135  # FIC learning rate
+eta_eib = 0.0125  # EIB learning rate (smaller than FIC)
 window_size = 150  # Number of BOLD TRs for FC calculation
-n_eib_steps = 2000  # Total number of iterations
+n_eib_steps = 1750  # Total number of iterations
 snapshot_interval = 50  # Collect snapshots every N iterations
 
-@cache("eib_tuning", redo=True)
+@cache("eib_tuning", redo=False)
 def run_eib_tuning():
     """Run combined FIC+EIB tuning loop with caching."""
     # Initialize state for combined tuning

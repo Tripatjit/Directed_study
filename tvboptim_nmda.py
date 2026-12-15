@@ -242,7 +242,7 @@ def fc_for_scale(scale, seed=0):
     bold = bold_monitor(result)
     return compute_fc(bold, skip_t=30)
 
-scales = np.arange(0.75, 1.55, 0.025)
+scales = np.arange(0.75, 1.525, 0.025)
 corr_hc, corr_prop, ks_hc, ks_prop = [], [], [], []
 
 fc_hc_vals   = np.asarray(fc_hc)[iu]
