@@ -341,9 +341,9 @@ def FIC_update_rule(J_i, raw_data, eta_fic=0.1, target_fic=0.25):
 print("FIC update function defined")
 
 # FIC tuning parameters
-eta_fic = 0.075  # Learning rate for FIC
+eta_fic = 0.085  # Learning rate for FIC
 target_fic = 0.25  # Target excitatory activity level
-n_fic_steps = 200  # Number of FIC iterations
+n_fic_steps = 300  # Number of FIC iterations
 
 @cache("fic_tuning", redo=False)
 def run_fic_tuning():
@@ -503,10 +503,10 @@ def EI_update_rule(wLRE, wFFI, fc_pred, fc_target, eta_eib=0.02):
 print("EIB update function defined")
 
 # Combined FIC+EIB tuning parameters
-eta_fic = 0.1  # FIC learning rate
-eta_eib = 0.01  # EIB learning rate (smaller than FIC)
+eta_fic = 0.123  # FIC learning rate
+eta_eib = 0.0111  # EIB learning rate (smaller than FIC)
 window_size = 150  # Number of BOLD TRs for FC calculation
-n_eib_steps = 1600  # Total number of iterations
+n_eib_steps = 2000  # Total number of iterations
 snapshot_interval = 50  # Collect snapshots every N iterations
 
 @cache("eib_tuning", redo=True)

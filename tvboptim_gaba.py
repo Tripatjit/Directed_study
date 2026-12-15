@@ -242,7 +242,7 @@ def fc_for_scale(scale, seed=0):
     bold = bold_monitor(result)
     return compute_fc(bold, skip_t=30)
 
-scales = np.arange(0.8, 1.8, 0.1)
+scales = np.arange(0.75, 1.55, 0.025)
 corr_hc, corr_prop, ks_hc, ks_prop = [], [], [], []
 
 fc_hc_vals   = np.asarray(fc_hc)[iu]
@@ -257,7 +257,7 @@ for s in scales:
     ks_hc.append(ks_2samp(sim_vals, fc_hc_vals).statistic)
     ks_prop.append(ks_2samp(sim_vals, fc_prop_vals).statistic)
 
-    print(f"scale {s:.1f}: r(HC)={corr_hc[-1]:.3f} r(prop)={corr_prop[-1]:.3f} | "
+    print(f"scale {s:.4f}: r(HC)={corr_hc[-1]:.3f} r(prop)={corr_prop[-1]:.3f} | "
           f"KS(HC)={ks_hc[-1]:.3f} KS(prop)={ks_prop[-1]:.3f}")
 
 corr_hc, corr_prop = np.array(corr_hc), np.array(corr_prop)
